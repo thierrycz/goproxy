@@ -34,6 +34,21 @@ Firewall appropriately. **There is no authentication or destination filtering:**
 only expose it to trusted clients on a trusted network, never the public Internet.
 Connections between clients and the proxy itself are not TLS-encrypted.
 
+## Windows command launcher
+
+Keep [run-proxy.cmd](./run-proxy.cmd) beside the built `proxygo.exe`. With no
+argument it starts HTTP proxy mode; with a port number it starts TCP redirection:
+
+```powershell
+.\run-proxy.cmd
+.\run-proxy.cmd 9000
+```
+
+Both use the default listener `127.0.0.1:8080`. The second command forwards to
+`127.0.0.1:9000`. The launcher works from any current directory and returns the
+executable's exit code. For other listening ports or tracing, run `proxygo.exe`
+directly with the flags documented here.
+
 ## TCP port redirection
 
 Specify `-target-port` to **replace HTTP proxy mode** with a raw TCP tunnel:
